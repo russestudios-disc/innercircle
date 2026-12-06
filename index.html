@@ -1,0 +1,967 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>RUSSÉ AI Inner Circle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column, phone first. Bands of ink, graphite, paper and silver so the scroll never reads as one block; chrome closes the page. Work carousel right under the hero. */
+:root{
+  --bg:#000;--fg:#f3f3f0;--soft:#c6c6ca;--mute:#85858b;--raise:#0e0e10;--raise2:#161618;--line:#242428;
+  --btnbg:#fbfbf8;--btnfg:#0b0b0b;--btnglow:rgba(255,255,255,.14);--frameline:rgba(255,255,255,.08);--bad:#ff8a80;--star:#f2c14e;
+  --paper:#fbfbf8;--ink:#0b0b0b;
+  --chrome:linear-gradient(180deg,#ffffff 0%,#dfe1e5 34%,#8b8f96 52%,#eceef1 72%,#a8acb3 100%);
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
+}
+.t-ink{--bg:#000;--fg:#f3f3f0;--soft:#c6c6ca;--mute:#85858b;--raise:#0e0e10;--raise2:#161618;--line:#242428;--btnbg:#fbfbf8;--btnfg:#0b0b0b;--btnglow:rgba(255,255,255,.14);--frameline:rgba(255,255,255,.08);--bad:#ff8a80;--star:#f2c14e}
+.t-graph{--bg:#121214;--fg:#f3f3f0;--soft:#c4c4c9;--mute:#8a8a90;--raise:#1c1c1f;--raise2:#242428;--line:#2e2e33;--btnbg:#fbfbf8;--btnfg:#0b0b0b;--btnglow:rgba(255,255,255,.14);--frameline:rgba(255,255,255,.08);--bad:#ff8a80;--star:#f2c14e}
+.t-paper{--bg:#f4f4f1;--fg:#0b0b0b;--soft:#3a3a3e;--mute:#6e6e74;--raise:#ffffff;--raise2:#e9e9e6;--line:#dadad6;--btnbg:#0b0b0b;--btnfg:#fbfbf8;--btnglow:rgba(0,0,0,.16);--frameline:rgba(0,0,0,.07);--bad:#c0392b;--star:#c98a00}
+.t-silver{--bg:#dcdde1;--fg:#0b0b0b;--soft:#36373b;--mute:#5f6067;--raise:#eeeff1;--raise2:#cdced3;--line:#c3c4ca;--btnbg:#0b0b0b;--btnfg:#fbfbf8;--btnglow:rgba(0,0,0,.16);--frameline:rgba(0,0,0,.08);--bad:#b3261e;--star:#a87300}
+.t-chrome{--bg:#cfd2d7;--fg:#0b0b0b;--soft:#2f3034;--mute:#55575d;--raise:#f7f8fa;--raise2:#e3e5e8;--line:#b9bcc2;--btnbg:#0b0b0b;--btnfg:#fbfbf8;--btnglow:rgba(0,0,0,.2);--frameline:rgba(0,0,0,.08);--bad:#b3261e;--star:#a87300;background-image:linear-gradient(165deg,#f8f9fb 0%,#d6d9de 30%,#a6abb3 52%,#eef0f3 74%,#c1c5cc 100%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:var(--fg);font:400 16px/1.6 var(--display);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#000}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sec{background-color:var(--bg);color:var(--fg);padding-block:clamp(72px,11vw,128px);scroll-margin-top:56px}
+.eyebrow{font:500 11px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
+h2{font-weight:800;font-size:clamp(30px,5.6vw,54px);line-height:1.03;letter-spacing:-.028em}
+h3{font-weight:700;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.head{text-align:center;max-width:840px;margin:0 auto clamp(34px,5vw,56px)}
+.sub{color:var(--soft);font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:620px;margin:18px auto 0}
+.sub b{color:var(--fg)}
+.copy{max-width:640px;margin:0 auto;color:var(--soft);font-size:clamp(16px,2vw,18px);text-align:center}
+.copy p+p{margin-top:16px}
+.copy b{color:var(--fg)}
+.copy p,.sub,.lede,.honest p,.fid-note,.fb .txt p{text-wrap:balance}
+.ln{display:block;text-wrap:balance}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--btnbg);color:var(--btnfg);font:800 15px/1 var(--display);letter-spacing:.01em;padding:17px 26px;border-radius:999px;text-decoration:none;box-shadow:0 10px 40px var(--btnglow);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 54px var(--btnglow)}
+.btn.sm{padding:11px 16px;font-size:13px}
+.btn.big{padding:20px 30px;font-size:16px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.fine{font:400 12px/1.5 var(--mono);color:var(--mute);letter-spacing:.02em}
+.band{margin-top:clamp(40px,6vw,56px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.frame{position:relative;border-radius:14px;overflow:hidden;background:var(--raise2);box-shadow:0 0 0 1px var(--frameline)}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover}
+.v916{aspect-ratio:9/16}
+.v11{aspect-ratio:1/1}
+.ai{position:absolute;top:8px;left:8px;font:700 9px/1 var(--mono);letter-spacing:.12em;background:rgba(0,0,0,.55);color:#fff;padding:5px 6px;border-radius:5px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* reveal on scroll */
+.rv-on .rv{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv-on .rv.in{opacity:1;transform:none}
+
+/* top bar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:#f3f3f0}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font:800 13px/1 var(--display);letter-spacing:.22em;text-decoration:none;white-space:nowrap}
+.brand span{display:none;color:#85858b;font:500 11px/1 var(--mono);letter-spacing:.14em;margin-left:12px}
+@media (min-width:760px){.brand span{display:inline}}
+.topbar .btn{--btnbg:#fbfbf8;--btnfg:#0b0b0b;--btnglow:rgba(255,255,255,.14)}
+main{padding-top:56px}
+
+/* chapter rail */
+.rail{position:fixed;left:max(22px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:9px;background:rgba(18,18,20,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.rail a{display:flex;align-items:center;justify-content:space-between;gap:16px;font:500 12.5px/1 var(--display);color:#8d8d93;text-decoration:none;white-space:nowrap;transition:color .2s}
+.rail a::after{content:"";width:6px;height:6px;border-radius:50%;flex:none;background:transparent;transition:background .2s}
+.rail a:hover{color:#c6c6ca}
+.rail a.on{color:#fff}
+.rail a.on::after{background:#fff}
+@media (min-width:1500px){.rail{display:flex}}
+
+/* hero */
+.hero{padding-block:clamp(44px,8vw,90px) clamp(56px,9vw,100px);text-align:center}
+.logo{width:78px;height:78px;margin:0 auto 22px;border-radius:50%;object-fit:cover}
+.hero .eyebrow{margin-bottom:20px}
+h1{font-weight:800;font-size:clamp(40px,8.6vw,84px);line-height:.98;letter-spacing:-.037em;max-width:920px;margin:0 auto}
+.lede{color:var(--soft);font-size:clamp(17px,2.3vw,21px);line-height:1.5;max-width:620px;margin:22px auto 0}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin-top:30px}
+.founding{font:500 13px/1.4 var(--mono);color:var(--soft);letter-spacing:.02em}
+.founding s{color:var(--mute);margin-right:4px;text-decoration-thickness:2px}
+.founding b{color:var(--fg);font-weight:700}
+.tb-cd{margin:0 0 0 auto;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#c6c6ca;text-align:right}
+.tb-cd b{color:#fff;font-weight:700;white-space:nowrap}
+.tb-cd .live{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff3b30;margin-right:8px;vertical-align:1px;box-shadow:0 0 8px #ff3b30;animation:pulse 1.6s ease-in-out infinite}
+@media (max-width:759px){.brand{display:none}.tb-cd{margin:0;text-align:left;font-size:10px}}
+.pcd{text-align:center;font:500 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--soft)}
+.pcd b{color:var(--fg);font-weight:700}
+
+/* work carousel */
+.work{overflow:hidden;padding-block:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wtrack{display:flex;width:max-content;animation:slide 80s linear infinite;will-change:transform}
+.work:hover .wtrack{animation-play-state:paused}
+.wc{position:relative;flex:none;height:clamp(210px,34vw,320px);margin-right:12px;border-radius:14px;overflow:hidden;background:#d8d8d4}
+#why .work{margin-bottom:clamp(64px,9vw,104px)}
+.wc.v{aspect-ratio:9/16}
+.wc.i{aspect-ratio:3/4}
+.wc video,.wc img{width:100%;height:100%;object-fit:cover}
+.work-cap{text-align:center;margin:18px auto clamp(64px,9vw,104px)}
+
+/* why */
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+.stat{font:500 12px/1 var(--mono);letter-spacing:.03em;color:var(--soft);padding:11px 15px;border:1px solid var(--line);border-radius:999px}
+.stat b{color:var(--fg)}
+
+/* loop */
+.loop{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:780px;margin:0 auto 34px}
+.chip{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:13px 15px;border-radius:10px;background:var(--raise2);color:var(--soft);border:1px solid var(--line)}
+.chip.fake{color:var(--bad);border-color:currentColor}
+.arr{color:var(--mute);font:400 14px/1 var(--mono)}
+.or{width:100%;text-align:center;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:10px 0 4px}
+.chip.out{background:var(--btnbg);color:var(--btnfg);border-color:transparent;box-shadow:0 0 34px var(--btnglow)}
+.gap-block{margin-top:clamp(80px,12vw,128px)}
+.orbit{position:relative;width:min(260px,70vw);aspect-ratio:1/1;margin:0 auto}
+.orbit svg{display:block;width:100%;height:100%;overflow:visible}
+.spin{transform-box:view-box;transform-origin:130px 130px;animation:spin 4.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit-word{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(28px,7.5vw,36px)/1 var(--display);letter-spacing:-.03em;color:var(--fg);transition:color .25s}
+.orbit-word.bad{color:var(--bad)}
+.orbit-exit{text-align:center;margin-top:44px;font-weight:800;font-size:clamp(28px,4.8vw,42px);line-height:1.08;letter-spacing:-.025em}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+@media (min-width:820px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 20px}}
+.tile{margin:0}
+.tag{font:600 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+.tile h3{font-size:clamp(16px,2vw,19px)}
+.tile p{color:var(--soft);font-size:14px;line-height:1.5;margin-top:6px}
+.sound{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.62);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 12px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sound[aria-pressed="true"]{background:#fbfbf8;color:#0b0b0b;border-color:transparent}
+.sell{text-align:center}
+.sell-h{font-weight:800;font-size:clamp(32px,5.4vw,52px);line-height:1.03;letter-spacing:-.03em}
+.sell .sub{margin-top:14px}
+
+/* about */
+.me{display:grid;gap:40px;align-items:center}
+@media (min-width:880px){.me{grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:70px}}
+.me h2{margin-bottom:22px}
+.me .txt p{color:var(--soft);font-size:clamp(16px,2vw,18px)}
+.me .txt p+p{margin-top:14px}
+.me .txt b{color:var(--fg)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px}
+.num{background:var(--raise);border-radius:14px;padding:16px 14px}
+.num b{display:block;font:800 clamp(22px,4vw,32px)/1 var(--display);letter-spacing:-.02em}
+.num span{display:block;margin-top:8px;font:500 10px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.shots{display:grid;gap:10px;max-width:360px;width:100%;margin:0 auto}
+.shots img{border-radius:14px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.shots .fine{text-align:center}
+
+/* reviews */
+.rmarq{overflow:hidden;padding-block:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rtrack{display:flex;width:max-content;align-items:stretch;animation:slide 90s linear infinite;will-change:transform}
+.rmarq:hover .rtrack{animation-play-state:paused}
+.rev{flex:none;width:320px;margin-right:14px;background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:600px){.rev{width:280px}}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--raise2);font:700 13px/1 var(--mono);color:var(--soft);flex:none}
+.who .name{font-weight:700;line-height:1.2}
+.who .handle{font:400 12px/1.3 var(--mono);color:var(--mute)}
+.stars{color:var(--star);letter-spacing:3px;font-size:13px}
+.rev p{color:var(--soft);font-size:14.5px;line-height:1.55}
+.when{margin-top:auto;font:400 11px/1.3 var(--mono);color:var(--mute)}
+
+/* modules */
+.mods-vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;max-width:880px;margin:0 auto 30px;background:var(--raise)}
+.mods-vid video{width:100%;height:100%;object-fit:cover;opacity:.8}
+.mods-vid .over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:#fff;font:800 clamp(18px,3.4vw,30px)/1.1 var(--display);letter-spacing:.01em;text-transform:uppercase;text-shadow:0 2px 30px rgba(0,0,0,.7)}
+.mods{list-style:none;margin:0 auto;padding:0;max-width:880px;display:grid;gap:10px}
+.mod{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:var(--raise);border-radius:16px;padding:18px}
+.mod .n{font:700 13px/1.5 var(--mono);color:var(--mute)}
+.mod h3{font-size:17px}
+.mod p{margin-top:6px;color:var(--soft);font-size:14.5px;line-height:1.5}
+.mod p span{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:8px}
+.mod.bonus{background:transparent;border:1px dashed var(--line)}
+
+/* real or AI */
+.ba{position:relative;max-width:520px;margin:0 auto;aspect-ratio:1/1;border-radius:18px;overflow:hidden;--pos:50%;user-select:none;-webkit-user-select:none;background:var(--raise2)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--pos);width:46px;height:46px;border-radius:50%;background:#fff;color:#000;transform:translate(-50%,-50%);display:grid;place-items:center;font:700 13px/1 var(--mono);pointer-events:none;box-shadow:0 4px 22px rgba(0,0,0,.45)}
+.ba .lab{position:absolute;bottom:12px;font:700 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:6px;background:rgba(0,0,0,.62);color:#fff;pointer-events:none}
+.ba .lab.l{left:12px}
+.ba .lab.r{right:12px}
+.gives-h{text-align:center;margin:56px auto 18px;max-width:640px}
+.gives{list-style:none;padding:0;margin:0 auto;max-width:720px;display:grid;gap:10px}
+.give{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;background:var(--raise);border-radius:16px;padding:17px 18px}
+.give .k{font:700 13px/1.5 var(--mono);color:var(--mute)}
+.give .bad{font:600 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+.give .good{font-weight:700;font-size:16px;margin-top:4px}
+.give .why{color:var(--soft);font-size:14px;margin-top:2px}
+.fid{display:grid;grid-template-columns:minmax(0,.75fr) auto minmax(0,1fr);align-items:center;gap:14px;max-width:600px;margin:56px auto 0}
+.fid figure{margin:0}
+.fid img{border-radius:14px;width:100%}
+.fid figcaption{margin-top:8px;font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center}
+.fid .to{font:400 20px/1 var(--mono);color:var(--mute)}
+.fid-note{text-align:center;color:var(--soft);margin-top:18px}
+.fid-note b{color:var(--fg)}
+.models{overflow:hidden;margin-top:56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;width:max-content;animation:slide 60s linear infinite}
+.mtrack img{width:120px;height:160px;object-fit:cover;border-radius:12px;flex:none;margin-right:10px}
+.models-cap{text-align:center;margin-top:16px}
+
+/* members */
+.mem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:820px){.mem{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* how */
+.steps{list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:18px;border-radius:16px;background:var(--raise)}
+.step .k{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--mono);background:var(--raise2);color:var(--fg);border:1px solid var(--line)}
+.step:last-child .k{background:var(--btnbg);color:var(--btnfg);border-color:transparent}
+.step p{color:var(--soft);font-size:14.5px;margin-top:4px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:880px;margin:0 auto}
+@media (min-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.x{background:var(--raise);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.x p{color:var(--soft);font-size:15px}
+.inc{align-self:flex-start;font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:var(--btnbg);color:var(--btnfg)}
+.inc.new{background:transparent;color:var(--fg);border:1px solid currentColor}
+.v2-note{text-align:center;margin-top:20px}
+
+/* feedback */
+.fb{display:grid;gap:30px;align-items:center;max-width:1000px;margin:0 auto}
+@media (min-width:880px){.fb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}}
+.fb h2{margin-bottom:20px}
+.fb .txt p{color:var(--soft);font-size:clamp(16px,2vw,18px)}
+.fb .txt p+p{margin-top:14px}
+.fb .frame video{height:auto}
+
+/* price */
+.price{display:flex;flex-direction:column;align-items:center;gap:20px}
+.ticket{width:min(100%,420px);background:#fbfbf8;color:#0b0b0b;border-radius:8px;padding:28px 24px 22px;font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em;animation:breathe 4.2s ease-in-out infinite}
+.t-head{text-align:center;padding-bottom:16px;border-bottom:1px dashed #b5b5b5}
+.t-head b{display:block;font:800 15px/1.25 var(--display);letter-spacing:.14em}
+.t-head span{display:block;margin-top:6px;color:#666}
+.t-lines{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.t-lines li{display:flex;align-items:baseline;gap:8px}
+.t-lines li span{min-width:0}
+.t-lines li i{flex:1 1 12px;min-width:12px;border-bottom:1px dotted #9a9a9a;transform:translateY(-3px)}
+.t-lines li em{font-style:normal;font-weight:700;flex:none}
+.t-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #b5b5b5;padding-top:14px}
+.t-total b{font:800 32px/1 var(--display);letter-spacing:-.01em}
+.t-note{text-align:center;margin-top:18px;font-weight:700;font-size:12px}
+.t-sub{text-align:center;color:#666;margin-top:4px}
+
+/* honest, fit */
+.honest{max-width:680px;margin:0 auto clamp(64px,9vw,96px);text-align:center}
+.honest p{color:var(--soft);font-size:clamp(16px,2vw,18px);margin-top:18px}
+.honest b{color:var(--fg)}
+.fit{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:880px;margin:0 auto}
+@media (min-width:720px){.fit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{background:var(--raise);border-radius:16px;padding:24px}
+.col ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:11px}
+.col li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;color:var(--soft)}
+.yes li::before{content:"✓";color:var(--fg);font-weight:700}
+.no li::before{content:"×";color:var(--mute);font-weight:700}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:8px}
+.faq details{background:var(--raise);border-radius:14px;padding:0 18px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 32px 18px 0;font-weight:700;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:400 22px/1 var(--mono);color:var(--mute);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--soft)}
+
+/* end */
+.end{text-align:center}
+.ps{max-width:640px;margin:60px auto 0;background:var(--raise);border-radius:18px;padding:28px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.ps .lab{font:700 11px/1 var(--mono);letter-spacing:.16em;color:var(--mute)}
+.ps p{margin-top:12px;color:var(--soft);font-size:17px}
+.ps p b{color:var(--fg)}
+.sig{margin-top:20px;font-weight:800;font-size:18px}
+.sig span{display:block;font:500 10px/1.4 var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+footer{background:#000;color:#85858b;padding-block:32px 60px;text-align:center}
+
+
+/* UGC carousel */
+.ugc{overflow:hidden;padding-block:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.utrack{display:flex;width:max-content;animation:slide 75s linear infinite;will-change:transform}
+.ugc:hover .utrack,.utrack.hold{animation-play-state:paused}
+.uc{flex:none;width:clamp(150px,20vw,210px);margin:0 14px 0 0}
+.frame.ph{background:#333337;box-shadow:none}
+.v45{aspect-ratio:4/5}
+.uc.c{width:clamp(180px,24vw,250px)}
+.ugc2 .utrack{animation-direction:reverse}
+.pillar{text-align:center;max-width:640px;margin:0 auto 28px}
+.pnum{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--mute);margin-bottom:10px}
+.pillar h3{font-weight:800;font-size:clamp(26px,4vw,38px);letter-spacing:-.025em;line-height:1.05}
+.pillar p:last-child{color:var(--soft);margin-top:10px;text-wrap:balance}
+.pillar2{margin-top:clamp(56px,8vw,88px)}
+.uc figcaption{margin-top:12px;font-weight:700;font-size:15px;line-height:1.3}
+.uc .tag{display:block;margin:0 0 4px}
+#make .sell{margin-top:clamp(64px,9vw,104px)}
+.me-nums{max-width:640px;margin:30px auto 0}
+.shot{max-width:560px;margin:24px auto 0;text-align:center}
+.shot img{border-radius:14px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.shot figcaption{margin-top:10px}
+
+/* about: story left, images right */
+.me2{display:grid;gap:44px;align-items:center}
+@media (min-width:900px){.me2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px}}
+.me-txt h2{font-size:clamp(38px,6.4vw,66px);margin-bottom:24px}
+.me-txt p{color:var(--soft);font-size:clamp(16px,1.9vw,18px);max-width:560px;text-wrap:pretty}
+.me-txt p+p{margin-top:14px}
+.me-txt b{color:var(--fg)}
+.me-txt .nums{max-width:540px}
+.me-pics{display:grid;gap:12px;max-width:460px;width:100%;margin:0 auto}
+.me-pics img{width:100%;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.me-pics .fine{text-align:center}
+
+/* pricing: price left, value receipt right */
+.pricing{display:grid;gap:22px;align-items:start;max-width:1000px;margin:0 auto}
+@media (min-width:900px){.pricing{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}}
+.pcard{background:var(--raise);border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.plab{font:600 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pwas{font:500 14px/1 var(--mono);color:var(--mute);margin-top:10px}
+.pwas s{color:var(--soft);margin-right:6px;text-decoration-thickness:2px}
+.pnow{font:800 clamp(76px,10vw,108px)/.88 var(--display);letter-spacing:-.05em}
+.pline{color:var(--soft);font-size:16px;margin-top:4px}
+.pbtn{width:100%;margin-top:10px}
+.pcard .fine{text-align:center}
+.receipt{background:#fbfbf8;color:#0b0b0b;border-radius:10px;padding:28px 24px 26px;animation:breathe 4.2s ease-in-out infinite}
+.r-head{text-align:center;padding-bottom:16px;border-bottom:1px dashed #b5b5b5}
+.r-head b{display:block;font:800 15px/1.25 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.r-head span{display:block;margin-top:6px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#666}
+.r-lines{list-style:none;margin:4px 0 0;padding:0}
+.r-lines li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px dotted #cfcfcb}
+.r-lines li div{min-width:0}
+.r-lines b{display:block;font:700 11.5px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.r-lines span{display:block;margin-top:3px;font:400 13px/1.4 var(--display);color:#666}
+.r-lines em{font:700 13px/1 var(--mono);font-style:normal;white-space:nowrap}
+.r-total,.r-pay{display:flex;justify-content:space-between;align-items:baseline;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.r-total{margin-top:16px;padding-top:14px;border-top:1px dashed #b5b5b5;color:#666}
+.r-total b{font:800 22px/1 var(--display);letter-spacing:-.01em;color:#0b0b0b}
+.r-pay{margin-top:12px;color:#0b0b0b}
+.r-pay b{font:800 36px/1 var(--display);letter-spacing:-.02em}
+.r-note{text-align:center;margin-top:20px;padding-top:16px;border-top:1px dashed #b5b5b5;font:700 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.logos{margin-top:clamp(56px,8vw,88px);text-align:center}
+.logos-lab{font:600 15px/1.4 var(--display);color:var(--mute);margin:0 0 26px}
+.lmarq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ltrack{display:flex;width:max-content;align-items:center;animation:slide 40s linear infinite}
+.ltrack .lg{display:flex;align-items:center;gap:9px;margin-right:clamp(48px,7vw,96px);flex:none}
+.ltrack img{height:clamp(22px,2.6vw,30px);width:auto;filter:brightness(0) opacity(.55)}
+.ltrack .hf b{font:700 clamp(20px,2.4vw,27px)/1 var(--display);letter-spacing:-.02em;color:rgba(0,0,0,.55);white-space:nowrap}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes breathe{0%,100%{box-shadow:0 0 26px rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.3)}50%{box-shadow:0 0 58px rgba(255,255,255,.3),0 0 0 1px rgba(255,255,255,.55)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wtrack,.rtrack,.mtrack,.utrack,.ltrack,.ticket,.receipt,.spin,.tb-cd .live{animation:none}
+  .work,.rmarq,.models,.ugc{overflow-x:auto}
+}
+</style>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">RUSSÉ<span>AI Inner Circle V2</span></a>
+    <p class="tb-cd"><span class="live" aria-hidden="true"></span>$150 ends in <b class="cd">7D 00H 00M 00S</b></p>
+    <a class="btn sm" href="#price">Join · $150 <span aria-hidden="true">↘</span></a>
+  </div>
+</div>
+
+<style id="v2-features">
+.tiers{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:34px}
+.spots{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:12px 20px;border-radius:999px;background:#0e0e10;box-shadow:inset 0 0 0 1px #2a2a2e;font:700 16px/1.2 var(--display);color:var(--fg)}
+.spots .live{margin-right:0}
+.spots b{font-weight:800}
+.spots .then{color:var(--mute);font-weight:500}
+.ladder{display:block;width:100%;max-width:520px;height:auto;overflow:visible}
+.ladder text{text-anchor:middle}
+.ladder .p-old{font:700 22px var(--display);fill:#85858b}
+.ladder .p-now{font:800 30px var(--display);fill:#ffffff}
+.ladder .t-old{font:500 13px var(--mono);letter-spacing:2px;fill:#6f6f75}
+.ladder .t-now{font:600 13px var(--mono);letter-spacing:2px;fill:#ffffff}
+.ladder .l-done{fill:none;stroke:#c6c6ca;stroke-width:3;stroke-linecap:round}
+.ladder .l-next{fill:none;stroke:#55555b;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 10}
+.ladder .n-done{fill:#c6c6ca}
+.ladder .n-now{fill:#ffffff}
+.ladder .n-glow{fill:#ffffff;opacity:.14;transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-in-out infinite}
+.ladder .n-next{fill:#000000;stroke:#6a6a70;stroke-width:2.5}
+@keyframes ring{50%{opacity:.04;transform:scale(1.35)}}
+@media (max-width:560px){.spots{font-size:13px;padding:11px 16px;gap:4px 8px}.ladder .p-old{font-size:26px}.ladder .p-now{font-size:34px}.ladder .t-old,.ladder .t-now{font-size:19px;letter-spacing:2.5px}}
+@media (prefers-reduced-motion:reduce){.ladder .n-glow{animation:none}}
+.faq details p.tight{padding-bottom:10px}
+.faq details b{color:var(--fg)}
+.faq .vdiff{margin:0;padding:0 0 18px;list-style:none;display:grid;gap:8px;color:var(--soft)}
+.faq .vdiff li{position:relative;padding-left:16px;line-height:1.5}
+.faq .vdiff li::before{content:"·";position:absolute;left:3px;top:0;color:var(--fg);font-weight:800}
+.skills{display:grid;gap:clamp(56px,9vw,104px);max-width:1060px;margin:0 auto}
+.sk{display:grid;gap:24px;align-items:center}
+.sk h3{font-weight:800;font-size:clamp(28px,4.4vw,44px);line-height:1.02;letter-spacing:-.028em;margin:0 0 16px}
+.sk .txt p{color:var(--soft);font-size:clamp(16px,2vw,18px);line-height:1.55;text-wrap:balance}
+.sk .txt p+p{margin-top:12px}
+.sk .txt b,#assistant .txt b{color:var(--fg)}
+.sk .frame{aspect-ratio:16/9}
+@media (min-width:880px){.sk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}.sk.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.sk.flip .txt{order:2}}
+.v43{aspect-ratio:4/3}
+.vt-vid{aspect-ratio:16/9;max-width:960px;margin:0 auto}
+.cdx{margin-top:6px}
+.cdx-lab{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.cdx-row{display:flex;align-items:flex-start;gap:6px}
+.cdx-row div{text-align:center;min-width:0}
+.cdx-row b{display:block;font:900 clamp(36px,11vw,46px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--fg)}
+.cdx-row span{display:block;margin-top:8px;font:600 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cdx-row i{font:900 clamp(30px,9vw,38px)/1 var(--display);color:var(--mute);font-style:normal;padding-top:2px}
+.cdx-c{display:flex;justify-content:center;margin-top:14px}
+.cdx-then{margin-top:14px}
+.cd{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:380px){.pcard{padding:26px 18px}.pbtn{font-size:14px;padding-left:12px;padding-right:12px}}
+.uc.c43{width:clamp(250px,34vw,400px)}
+.ugc2 .utrack{animation-duration:130s}
+/* phone: nothing cramped */
+@media (max-width:560px){
+.sk .sound,#assistant .sound,#vhs .sound{left:auto;right:8px;bottom:8px;transform:none;padding:7px 9px;font-size:9px}
+.founding{font-size:12px;letter-spacing:0;text-wrap:balance}
+.pbtn{padding-left:16px;padding-right:16px;font-size:15px;white-space:nowrap}
+.r-lines li{gap:12px}
+.r-lines b{font-size:10.5px;letter-spacing:.03em}
+.r-lines span{font-size:12.5px}
+}
+@media (max-width:420px){.topbar .btn{white-space:nowrap;padding:10px 13px;font-size:12.5px}.tb-cd{font-size:9.5px;letter-spacing:.04em}}
+</style>
+<nav class="rail" aria-label="Chapters">
+  <a href="#make">What you'll make</a>
+  <a href="#me">About me</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#inside">What's inside</a>
+  <a href="#skills">Skills</a>
+  <a href="#vhs">VHS tools</a>
+  <a href="#assistant">Your assistant</a>
+  <a href="#members">Members</a>
+  <a href="#feedback">Feedback</a>
+  <a href="#price">Price</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<main>
+
+<header class="sec hero t-ink" id="top">
+  <div class="wrap">
+    <video class="logo rv" src="media/logo.mp4" poster="media/logo.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
+    <h1 class="rv">Make AI content brands <span class="chrome">actually pay for.</span></h1>
+    <p class="lede rv">Master AI content creation and work with brands that are ready to hire you.</p>
+    <div class="cta rv">
+      <a class="btn big" href="#price">Join for $150 <span aria-hidden="true">↘</span></a>
+      <p class="founding"><s>$450</s> <b>$150</b> · Founding rate</p>
+    </div>
+    <div class="tiers rv">
+      <style id="spots-red">.spots{background:linear-gradient(180deg,#341214,#240b0d);color:#ffeae7;box-shadow:inset 0 0 0 1px rgba(255,110,96,.42),0 0 12px rgba(255,78,64,.12);animation:spotsGlow 3.4s ease-in-out infinite}.spots .then{color:#e2a8a1}.spots{align-items:baseline}.spots .cd{font-family:var(--mono);font-weight:700;letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums}@keyframes spotsGlow{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,110,96,.38),0 0 10px rgba(255,78,64,.10)}50%{box-shadow:inset 0 0 0 1px rgba(255,128,112,.62),0 0 26px rgba(255,78,64,.30)}}.pcard .cdx{margin:6px -12px 0;padding:18px 12px 16px;border-radius:16px;background:linear-gradient(180deg,#341214,#240b0d);box-shadow:inset 0 0 0 1px rgba(255,110,96,.42),0 0 12px rgba(255,78,64,.12);animation:spotsGlow 3.4s ease-in-out infinite;text-align:center}.pcard .cdx-lab{color:#e2a8a1}.pcard .cdx-row{justify-content:center}.pcard .cdx-row b{color:#fff}.pcard .cdx-row span{color:#e2a8a1}.pcard .cdx-row i{color:rgba(255,150,140,.55)}@media (prefers-reduced-motion:reduce){.spots,.pcard .cdx{animation:none}}</style><p class="spots"><b>Goes up to $300 in</b><b class="cd">7D 00H 00M 00S</b></p>
+      <svg class="ladder" viewBox="0 0 520 150" role="img" aria-label="Price steps: $79.99 sold out, $150 now, $300 next, $450 peak">
+        <path class="l-done" d="M65 108 L195 96"/>
+        <path class="l-next" d="M195 96 L325 78 L455 62"/>
+        <circle class="n-done" cx="65" cy="108" r="7"/>
+        <circle class="n-glow" cx="195" cy="96" r="18"/>
+        <circle class="n-now" cx="195" cy="96" r="10"/>
+        <circle class="n-next" cx="325" cy="78" r="7"/>
+        <circle class="n-next" cx="455" cy="62" r="7"/>
+        <text class="p-old" x="65" y="86">$79.99</text>
+        <text class="p-now" x="195" y="68">$150</text>
+        <text class="p-old" x="325" y="56">$300</text>
+        <text class="p-old" x="455" y="40">$450</text>
+        <text class="t-old" x="65" y="142">SOLD OUT</text>
+        <text class="t-now" x="195" y="142">NOW</text>
+        <text class="t-old" x="325" y="142">NEXT</text>
+        <text class="t-old" x="455" y="142">PEAK</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="sec t-paper" id="why">
+  <div class="wrap">
+    <div class="head rv">
+      <h2><span class="ln">Everyone has the same AI tools.</span><span class="ln">Almost nobody makes it look real.</span></h2>
+    </div>
+    <div class="copy rv">
+      <p>Everyone has one of the most powerful technologies in the world right on their computer, and many use it to make AI slop.</p>
+      <p>The biggest brands in the world are using AI, and they need someone to do the heavy lifting.</p>
+      <p><span class="ln">They don't pay for prompts.</span><span class="ln"><b>They pay for the person who has the right system.</b></span></p>
+      <p><b>2027 will change the lives of the people who take action today.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-graph" id="loop">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>You're in this infinite loop right now.</h2>
+    </div>
+    <div class="orbit rv" role="img" aria-label="Comment, save, paste, looks fake, and again">
+      <svg viewBox="0 0 260 260" aria-hidden="true">
+        <defs><radialGradient id="oglow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="130" cy="130" r="110" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <g class="spin"><circle cx="130" cy="20" r="16" fill="url(#oglow)" opacity=".35"/><circle cx="130" cy="20" r="5" fill="#fff"/></g>
+      </svg>
+      <span class="orbit-word" id="loopWord" aria-hidden="true">Comment.</span>
+    </div>
+    <p class="orbit-exit rv">Stop begging for prompts.<br><span class="chrome">Learn the system.</span></p>
+
+    <div class="gap-block" id="zero">
+      <div class="head rv">
+        <h2>You don't need to know anything about AI.</h2>
+      </div>
+      <div class="copy rv">
+        <p>Every module is recorded on screen, click by click.</p>
+        <p>Every module has its own web page with the prompts and links from the video, ready to copy.</p>
+        <p><b>You never start from a blank box.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-silver" id="library">
+  <div class="wrap">
+    <div class="head rv">
+      <h2><span class="ln">The ecom AI</span><span class="ln" style="background:linear-gradient(180deg,#5a5a60 0%,#0b0b0b 52%,#6e6e74 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent">UGC Library.</span></h2>
+      <p class="sub">A brand asks you for an ad today.<br>You pick the one that fits their product,<br>put their actor on it and send it the same day.</p>
+    </div>
+    <div class="frame vt-vid rv" style="max-width:1120px"><video id="el" src="media/ecom-library.mp4" poster="media/ecom-library.jpg" muted loop playsinline preload="none" data-auto aria-label="The ecom AI UGC Library at work"></video><button class="sound" type="button" data-sound="el" aria-pressed="false" style="left:auto;right:8px;bottom:8px;transform:none;padding:7px 9px;font-size:9px">Tap for sound</button></div>
+  </div>
+</section>
+
+<section class="sec t-ink" id="make">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Make the AI content brands pay for.</h2>
+      <p class="sub"><span class="ln">Two kinds of work brands pay for.</span><span class="ln">You'll learn both.</span></p>
+    </div>
+    <div class="pillar rv">
+      <h3>AI UGC</h3>
+      <p>Influencers, product videos, talking creators and daily vlogs.</p>
+    </div>
+  </div>
+  <div class="ugc rv" aria-label="AI UGC you'll learn to make">
+    <div class="utrack">
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-01.mp4" poster="media/ugc-01.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: a gym workout with dumbbells"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-04.mp4" poster="media/ugc-04.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: a day in the life, pilates, a walk with the dog and skincare"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-05.mp4" poster="media/ugc-05.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: a day in the life of four friends, work, cars, a run and the post-workout meal"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-03.mp4" poster="media/ugc-03.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: a gym selfie and a workout"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-06.mp4" poster="media/ugc-06.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: skincare in the bathroom, talking to the camera"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-01.mp4" poster="media/ugc-01.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: a gym workout with dumbbells"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-04.mp4" poster="media/ugc-04.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: a day in the life, pilates, a walk with the dog and skincare"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-05.mp4" poster="media/ugc-05.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: a day in the life of four friends, work, cars, a run and the post-workout meal"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-03.mp4" poster="media/ugc-03.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: a gym selfie and a workout"></video></div></div>
+      <div class="uc c43"><div class="frame v43"><video src="media/ugc-06.mp4" poster="media/ugc-06.jpg" muted loop playsinline preload="none" data-auto aria-label="AI UGC: skincare in the bathroom, talking to the camera"></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-01.mp4" poster="media/ugc-01.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-04.mp4" poster="media/ugc-04.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-05.mp4" poster="media/ugc-05.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-03.mp4" poster="media/ugc-03.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-06.mp4" poster="media/ugc-06.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-01.mp4" poster="media/ugc-01.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-04.mp4" poster="media/ugc-04.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-05.mp4" poster="media/ugc-05.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-03.mp4" poster="media/ugc-03.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><video src="media/ugc-06.mp4" poster="media/ugc-06.jpg" muted loop playsinline preload="none" data-auto></video></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pillar pillar2 rv">
+      <h3>Brand Campaign Visuals</h3>
+      <p>Campaign images and films built around the brand's world, its logo and its product.</p>
+    </div>
+  </div>
+  <div class="ugc ugc2 rv" aria-label="Brand campaign visuals you'll learn to make">
+    <div class="utrack">
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-01.webp" alt="Cobra hood with a Nike swoosh" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-02.webp" alt="Five hooded figures with glowing Nike swooshes in front of a church" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-03.webp" alt="Butterfly with Nike swooshes on a hand with a gold watch" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-04.webp" alt="Hand with gold rings on a leopard" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-05.webp" alt="Nun with a chrome grill and a Jordan snake" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-06.webp" alt="Chrome PSP with the Jumpman on screen" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-07.webp" alt="Pharaoh in Nike stripes at the pyramids" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-08.webp" alt="Nike swoosh carved into the Great Pyramid" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-09.webp" alt="Monks around a glowing Adidas trefoil" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-10.webp" alt="Adidas trefoil chain on a tongue with a grill" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-11.webp" alt="White snake on a gold candelabra" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43"><div class="frame v43"><img src="media/camp-12.webp" alt="Nun lighting a cigarette in Oakley sunglasses" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-01.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-02.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-03.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-04.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-05.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-06.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-07.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-08.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-09.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-10.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-11.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="uc c43" aria-hidden="true"><div class="frame v43"><img src="media/camp-12.webp" alt="" loading="lazy" decoding="async"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-silver" id="me">
+  <div class="wrap me2">
+    <div class="me-txt rv">
+      <h2>Sup, I'm Russé.</h2>
+      <p>In January of this year, I decided to go all in on creating AI visuals.</p>
+      <p><b>To date, I've generated tens of millions of views and millions of likes, and I've worked with several big names in the industry.</b></p>
+      <p>Before, you needed thousands of dollars, a lot of luck and connections almost nobody has to work with them. And if they were in another country, it was practically impossible.</p>
+      <p>Today, you can reach the most influential people in any niche from your home, with just a laptop, a couple of tools, an Instagram profile and <b>the right knowledge.</b></p>
+    </div>
+    <div class="me-pics rv">
+      <img src="media/proof-views.webp" alt="Instagram insights: 41,340,145 views and 24,740 new followers in 30 days" loading="lazy">
+      <p class="fine">My Instagram insights, 30 days.</p>
+    </div>
+  </div>
+  <div class="logos rv">
+    <p class="logos-lab">Russé is trusted by teams at:</p>
+    <div class="lmarq"><div class="ltrack"><span class="lg hf"><img src="media/logo-higgsfield.svg" alt=""><b>Higgsfield</b></span><span class="lg"><img src="media/logo-invideo.png" alt="invideo"></span><span class="lg"><img src="media/logo-arcads.svg" alt="Arcads"></span><span class="lg"><img src="media/logo-flora.svg" alt="FLORA"></span><span class="lg hf"><img src="media/logo-higgsfield.svg" alt=""><b>Higgsfield</b></span><span class="lg"><img src="media/logo-invideo.png" alt="invideo"></span><span class="lg"><img src="media/logo-arcads.svg" alt="Arcads"></span><span class="lg"><img src="media/logo-flora.svg" alt="FLORA"></span><span class="lg hf"><img src="media/logo-higgsfield.svg" alt=""><b>Higgsfield</b></span><span class="lg"><img src="media/logo-invideo.png" alt="invideo"></span><span class="lg"><img src="media/logo-arcads.svg" alt="Arcads"></span><span class="lg"><img src="media/logo-flora.svg" alt="FLORA"></span><span class="lg hf" aria-hidden="true"><img src="media/logo-higgsfield.svg" alt=""><b>Higgsfield</b></span><span class="lg" aria-hidden="true"><img src="media/logo-invideo.png" alt=""></span><span class="lg" aria-hidden="true"><img src="media/logo-arcads.svg" alt=""></span><span class="lg" aria-hidden="true"><img src="media/logo-flora.svg" alt=""></span><span class="lg hf" aria-hidden="true"><img src="media/logo-higgsfield.svg" alt=""><b>Higgsfield</b></span><span class="lg" aria-hidden="true"><img src="media/logo-invideo.png" alt=""></span><span class="lg" aria-hidden="true"><img src="media/logo-arcads.svg" alt=""></span><span class="lg" aria-hidden="true"><img src="media/logo-flora.svg" alt=""></span><span class="lg hf" aria-hidden="true"><img src="media/logo-higgsfield.svg" alt=""><b>Higgsfield</b></span><span class="lg" aria-hidden="true"><img src="media/logo-invideo.png" alt=""></span><span class="lg" aria-hidden="true"><img src="media/logo-arcads.svg" alt=""></span><span class="lg" aria-hidden="true"><img src="media/logo-flora.svg" alt=""></span></div></div>
+  </div>
+</section>
+
+<section class="sec t-graph" id="reviews">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>What members say.</h2>
+    </div>
+  </div>
+  <div class="rmarq rv">
+    <div class="rtrack">
+      <article class="rev"><div class="who"><span class="av">JO</span><div><div class="name">Joon</div><div class="handle">@joonjo</div></div></div><div class="stars" aria-label="5 stars">★★★★★</div><p>The course is seriously amazing. Everything is well-structured, easy to follow, and explained in a way that even beginners can understand step by step. …</p><div class="when">Written 2 days after purchase</div></article>
+      <article class="rev"><div class="who"><span class="av">RO</span><div><div class="name">Rose</div><div class="handle">@luxebyrosea</div></div></div><div class="stars" aria-label="5 stars">★★★★★</div><p>Omg, I'm loving it here! … Prompting is one of my biggest challenge and Russe provided and assist with that as well as giving constant feedbacks.</p><div class="when">Written 20 hours after purchase</div></article>
+      <article class="rev"><div class="who"><span class="av">BR</span><div><div class="name">briiiixannaa</div><div class="handle">@briiiixannaa</div></div></div><div class="stars" aria-label="5 stars">★★★★★</div><p>This course completely changed the way I approach AI content. … An excellent investment for anyone serious about improving their AI brand.</p><div class="when">Written 2 weeks after purchase</div></article>
+      <article class="rev"><div class="who"><span class="av">KW</span><div><div class="name">Kwan</div><div class="handle">@kwan1</div></div></div><div class="stars" aria-label="5 stars">★★★★★</div><p>Excellent course with clear, easy-to-follow lessons and practical strategies. I gained valuable skills that I could apply immediately to improve my content creation and workflow. …</p><div class="when">Written 2 weeks after purchase</div></article>
+      <article class="rev"><div class="who"><span class="av">AK</span><div><div class="name">akinaki</div><div class="handle">@akinaki</div></div></div><div class="stars" aria-label="5 stars">★★★★★</div><p>I'm subscribing from Japan, and his sense and prompts are super helpful … applying his methods gives me a completely different look and feel, something I could never have created on my own!</p><div class="when">Written 2 weeks after purchase</div></article>
+      <article class="rev"><div class="who"><span class="av">AZ</span><div><div class="name">Alejandro Z.</div><div class="handle">@azia123</div></div></div><div class="stars" aria-label="5 stars">★★★★★</div><p>This course has it all. Great support. Well-organized and up-to-date content. Russe knows a lot about AI and teaches us everything. A really great course.</p><div class="when">Written 1 month after purchase</div></article>
+      <article class="rev"><div class="who"><span class="av">SA</span><div><div class="name">Salem</div><div class="handle">@salammar</div></div></div><div class="stars" aria-label="5 stars">★★★★★</div><p>The conversation was informative and wonderful. The trainee was keen to provide solutions relevant to our field and treated us like a family. ❤️</p><div class="when">Written 3 days after purchase</div></article>
+      <article class="rev"><div class="who"><span class="av">AR</span><div><div class="name">ardaniofek</div><div class="handle">@ofekar</div></div></div><div class="stars" aria-label="5 stars">★★★★★</div><p>This course is amazingggggggg.</p><div class="when">Written 4 months after purchase</div></article>
+      <article class="rev" aria-hidden="true"><div class="who"><span class="av">JO</span><div><div class="name">Joon</div><div class="handle">@joonjo</div></div></div><div class="stars">★★★★★</div><p>The course is seriously amazing. Everything is well-structured, easy to follow, and explained in a way that even beginners can understand step by step. …</p><div class="when">Written 2 days after purchase</div></article>
+      <article class="rev" aria-hidden="true"><div class="who"><span class="av">RO</span><div><div class="name">Rose</div><div class="handle">@luxebyrosea</div></div></div><div class="stars">★★★★★</div><p>Omg, I'm loving it here! … Prompting is one of my biggest challenge and Russe provided and assist with that as well as giving constant feedbacks.</p><div class="when">Written 20 hours after purchase</div></article>
+      <article class="rev" aria-hidden="true"><div class="who"><span class="av">BR</span><div><div class="name">briiiixannaa</div><div class="handle">@briiiixannaa</div></div></div><div class="stars">★★★★★</div><p>This course completely changed the way I approach AI content. … An excellent investment for anyone serious about improving their AI brand.</p><div class="when">Written 2 weeks after purchase</div></article>
+      <article class="rev" aria-hidden="true"><div class="who"><span class="av">KW</span><div><div class="name">Kwan</div><div class="handle">@kwan1</div></div></div><div class="stars">★★★★★</div><p>Excellent course with clear, easy-to-follow lessons and practical strategies. I gained valuable skills that I could apply immediately to improve my content creation and workflow. …</p><div class="when">Written 2 weeks after purchase</div></article>
+      <article class="rev" aria-hidden="true"><div class="who"><span class="av">AK</span><div><div class="name">akinaki</div><div class="handle">@akinaki</div></div></div><div class="stars">★★★★★</div><p>I'm subscribing from Japan, and his sense and prompts are super helpful … applying his methods gives me a completely different look and feel, something I could never have created on my own!</p><div class="when">Written 2 weeks after purchase</div></article>
+      <article class="rev" aria-hidden="true"><div class="who"><span class="av">AZ</span><div><div class="name">Alejandro Z.</div><div class="handle">@azia123</div></div></div><div class="stars">★★★★★</div><p>This course has it all. Great support. Well-organized and up-to-date content. Russe knows a lot about AI and teaches us everything. A really great course.</p><div class="when">Written 1 month after purchase</div></article>
+      <article class="rev" aria-hidden="true"><div class="who"><span class="av">SA</span><div><div class="name">Salem</div><div class="handle">@salammar</div></div></div><div class="stars">★★★★★</div><p>The conversation was informative and wonderful. The trainee was keen to provide solutions relevant to our field and treated us like a family. ❤️</p><div class="when">Written 3 days after purchase</div></article>
+      <article class="rev" aria-hidden="true"><div class="who"><span class="av">AR</span><div><div class="name">ardaniofek</div><div class="handle">@ofekar</div></div></div><div class="stars">★★★★★</div><p>This course is amazingggggggg.</p><div class="when">Written 4 months after purchase</div></article>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="band rv">
+      <a class="btn big" href="#price">Join for $150 <span aria-hidden="true">↘</span></a>
+      <p class="fine">One payment · Instant access</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-ink" id="inside">
+  <div class="wrap">
+    <div class="head rv">
+      <h2><span class="chrome">9</span> video modules.</h2>
+      <p class="sub"><span class="ln">Every lesson comes with the prompts,</span><span class="ln">files and a web page with resources</span><span class="ln">to do it yourself the same day.</span></p>
+    </div>
+    <div class="mods-vid rv"><video src="media/steps.mp4" poster="media/steps.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><div class="over">Step by step</div></div>
+    <ol class="mods">
+      <li class="mod rv"><span class="n">01</span><div><h3>How To Build AI Models That Look Real</h3><p><span>You finish with</span>the system to create AI models that look undeniably real.</p></div></li>
+      <li class="mod rv"><span class="n">02</span><div><h3>The Best Tools For AI UGC</h3><p><span>You finish with</span>the exact tools I use for video right now, and when to use each one.</p></div></li>
+      <li class="mod rv"><span class="n">03</span><div><h3>How To Get Clients/Brands That Pay For AI UGC</h3><p><span>You finish with</span>a plan to find brands that pay for AI UGC and what to send them.</p></div></li>
+      <li class="mod rv"><span class="n">04</span><div><h3>AI UGC Production At Scale With Node Workflows</h3><p><span>You finish with</span>a node workflow that turns one setup into dozens of UGC videos.</p></div></li>
+      <li class="mod rv"><span class="n">05</span><div><h3>How To Build A Real AI Influencer That Actually Sells</h3><p><span>You finish with</span>an AI influencer that looks real, with their own Instagram profile and realistic content.</p></div></li>
+      <li class="mod rv"><span class="n">06</span><div><h3>How To Build Fake Lifestyle Content For Instagram</h3><p><span>You finish with</span>the system to create fake lifestyle content that looks real for social media.</p></div></li>
+      <li class="mod rv"><span class="n">07</span><div><h3>Build A Wellness Workflow For AI UGC</h3><p><span>You finish with</span>dozens of videos ready to sell on e-commerce, all from a single face.</p></div></li>
+      <li class="mod rv"><span class="n">08</span><div><h3>Building A Full Clothing Campaign</h3><p><span>You finish with</span>a complete campaign for your brand or client, with AI models that look real.</p></div></li>
+      <li class="mod rv"><span class="n">09</span><div><h3>My Full Viral VHS Style</h3><p><span>You finish with</span>a style brands pay thousands for, one that gets millions of views on Instagram.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec t-silver" id="skills">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>AI UGC skills that do the work for you.</h2>
+      <p class="sub">They install in your Claude. You tell them what you need and they build it with you. <b>New skills every week.</b></p>
+    </div>
+    <div class="skills">
+      <div class="sk rv">
+        <div class="txt">
+          <h3>The Prompt Director</h3>
+          <p>Tell it your client's product and it builds the whole ad.</p>
+          <p>It reads the ads that are selling right now in that niche, then gives you the brief, the steps and every prompt.</p>
+          <p><b>Want a client?</b> One click and it goes through hundreds of ads on Meta, picks the five brands most likely to buy and writes your message.</p>
+        </div>
+        <div class="frame"><video id="sk-pd" src="media/skill-director.mp4" poster="media/skill-director.jpg" muted loop playsinline preload="none" data-auto aria-label="The Prompt Director at work"></video><button class="sound" type="button" data-sound="sk-pd" aria-pressed="false">Tap for sound</button></div>
+      </div>
+      <div class="sk flip rv">
+        <div class="txt">
+          <h3>The Deal Desk</h3>
+          <p>Where you land the deal and get paid. My whole deal playbook in one place.</p>
+          <p>Type any brand: it pulls up their real ads and writes your first message.</p>
+          <p><b>They answer?</b> Your price and the exact reply. Then a proposal in their colors, ready to pay.</p>
+        </div>
+        <div class="frame"><video id="sk-dd" src="media/skill-deal-desk.mp4" poster="media/skill-deal-desk.jpg" muted loop playsinline preload="none" data-auto aria-label="The Deal Desk at work"></video><button class="sound" type="button" data-sound="sk-dd" aria-pressed="false">Tap for sound</button></div>
+      </div>
+      <div class="sk rv">
+        <div class="txt">
+          <h3>The Video Studio</h3>
+          <p>Drop your raw clip and it edits the whole thing for you.</p>
+          <p>The subtitles ads are running today, three ways to open it and the format for Reels.</p>
+          <p><b>Four versions, ready to post.</b></p>
+        </div>
+        <div class="frame"><video id="sk-vs" src="media/skill-video-studio.mp4" poster="media/skill-video-studio.jpg" muted loop playsinline preload="none" data-auto aria-label="The Video Studio at work"></video><button class="sound" type="button" data-sound="sk-vs" aria-pressed="false">Tap for sound</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-ink" id="vhs">
+  <div class="wrap">
+    <div class="head rv">
+      <h2><span class="ln">Make it.</span><span class="ln">Find the brand.</span><span class="ln chrome">Get paid.</span></h2>
+      <p class="sub">The same system I use with brands, from the first image to the payment.</p>
+    </div>
+    <div class="frame vt-vid rv"><video id="vt" src="media/vhs-tools.mp4" poster="media/vhs-tools.jpg" muted loop playsinline preload="none" data-auto aria-label="The Brand Campaign Visuals tools at work"></video><button class="sound" type="button" data-sound="vt" aria-pressed="false">Tap for sound</button></div>
+  </div>
+</section>
+
+<section class="sec t-graph" id="assistant">
+  <div class="wrap fb">
+    <div class="txt rv">
+      <h2><span class="ln">A real person in your corner.</span><span class="ln chrome">Every day.</span></h2>
+      <p>Meet Ximena. She's with you every day of the process, from the day you join until you land your first client.</p>
+      <p><b>A real welcome.</b> Your goal, your niche and your tools, the day you join.</p>
+      <p><b>Your first pack.</b> Built from your answers: your model, your prompts, your first brands.</p>
+      <p><b>Help when you're stuck.</b> Send your video, get the exact fix.</p>
+    </div>
+    <div class="frame rv"><video id="xim" src="media/ximena.mp4" poster="media/ximena.jpg" muted loop playsinline preload="none" data-auto aria-label="Ximena helping a new member on Discord"></video><button class="sound" type="button" data-sound="xim" aria-pressed="false">Tap for sound</button></div>
+  </div>
+</section>
+
+<section class="sec t-paper" id="extras">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Plus everything around the videos.</h2>
+    </div>
+    <div class="cards">
+      <div class="x rv"><h3>A new video every week</h3><p>One real piece broken down from the reference to the result, with what failed and the files.</p></div>
+      <div class="x rv"><h3>The prompt generator</h3><p>Built on the prompt structures I use for my own work.</p></div>
+      <div class="x rv"><h3>AI models prompt libraries</h3><p>More than 100 of my private AI model prompts. Growing every week.</p></div>
+      <div class="x rv"><h3>A web page for every module</h3><p>Every prompt and link from the videos, ready to copy.</p></div>
+      <div class="x rv"><h3>My feedback on your work, every day</h3><p>You post it, I tell you exactly what to fix.</p></div>
+      <div class="x rv"><h3>New content every month</h3><p>New resources, video modules and more, the moment they drop.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-graph" id="members">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Made inside the Inner Circle.</h2>
+      <p class="sub"><span class="ln">Members post their work in the community.</span><span class="ln">Everything here is theirs.</span></p>
+    </div>
+    <div class="mem">
+      <div class="frame v11 rv"><video src="media/member-1.mp4" poster="media/member-1.jpg" muted loop playsinline preload="none" data-auto></video></div>
+      <div class="frame v11 rv"><video src="media/member-2.mp4" poster="media/member-2.jpg" muted loop playsinline preload="none" data-auto></video></div>
+      <div class="frame v11 rv"><video src="media/member-3.mp4" poster="media/member-3.jpg" muted loop playsinline preload="none" data-auto></video></div>
+      <div class="frame v11 rv"><video src="media/member-4.mp4" poster="media/member-4.jpg" muted loop playsinline preload="none" data-auto></video></div>
+    </div>
+    <p class="fine rv" style="text-align:center;margin-top:16px">Every result here is a member's own.<br>Yours depends on your work and your time.</p>
+  </div>
+</section>
+
+<section class="sec t-silver" id="feedback">
+  <div class="wrap fb">
+    <div class="txt rv">
+      <h2><span class="ln">My feedback on your work.</span><span class="ln">Every day.</span></h2>
+      <p>This is the part most courses skip.</p>
+      <p><span class="ln">You post what you made,</span><span class="ln">I tell you what's off and how to fix it.</span></p>
+      <p>You don't lose a week stuck on one bad generation.</p>
+    </div>
+    <div class="frame rv"><video src="media/community.mp4" poster="media/community.jpg" muted loop playsinline preload="none" data-auto aria-label="The private community, blurred"></video></div>
+  </div>
+</section>
+
+<section class="sec t-ink" id="price">
+  <div class="wrap">
+    <div class="head rv">
+      <h2><span class="ln">Everything above.</span><span class="ln">One payment.</span></h2>
+    </div>
+    <div class="pricing">
+      <div class="pcard rv">
+        <p class="plab">Inner Circle V2 · Founding rate</p>
+        <p class="pwas"><s>$450</s> regular price</p>
+        <p class="pnow">$150</p>
+        <p class="pline"><span class="ln">One payment. Lifetime access.</span><span class="ln">Everything opens the moment you join.</span></p>
+        <div class="cdx"><p class="cdx-lab">Goes up to $300 in</p><div class="cdx-row"><div><b data-u="d">07</b><span>Days</span></div><i>:</i><div><b data-u="h">00</b><span>Hours</span></div><i>:</i><div><b data-u="m">00</b><span>Min</span></div><i>:</i><div><b data-u="s">00</b><span>Sec</span></div></div></div>
+        <a class="btn big pbtn" href="https://whop.com/russe/russe-academy/" target="_blank" rel="noopener">Join the Inner Circle · $150 <span aria-hidden="true">↗</span></a>
+        
+        <p class="fine">Secure checkout on Whop · Instant access</p>
+      </div>
+      <div class="receipt rv">
+        <div class="r-head"><b>RUSSÉ AI Inner Circle</b><span>What you get</span></div>
+        <ul class="r-lines">
+          <li><div><b>The ecom AI UGC Library</b><span>Ads that are selling right now, ready to recreate with your own actor.</span></div><em>$300</em></li>
+          <li><div><b>Skills inside your Claude</b><span>Prompt Director, Deal Desk, Video Studio, new ones every week.</span></div><em>$500</em></li>
+          <li><div><b>My full system to find clients</b><span>The brands that pay for this style, and how to land them.</span></div><em>$600</em></li>
+          <li><div><b>My full system to charge brands thousands</b><span>My packages, my prices and the exact reply to every message.</span></div><em>$700</em></li>
+          <li><div><b>9 video modules, step by step</b><span>From zero to getting paid.</span></div><em>$400</em></li>
+          <li><div><b>A new video every week</b><span>A real piece broken down, from the reference to the result.</span></div><em>$150</em></li>
+          <li><div><b>Ximena, your personal assistant</b><span>A real person with you every day of the process.</span></div><em>$200</em></li>
+          <li><div><b>My feedback on your work, every day</b><span>You post it, I tell you exactly what to fix.</span></div><em>$300</em></li>
+          <li><div><b>AI models prompt libraries</b><span>More than 100 of my private AI model prompts.</span></div><em>$350</em></li>
+        </ul>
+        <div class="r-total"><span>Total value</span><b>$3,500</b></div>
+        <div class="r-pay"><span>You pay</span><b>$150</b></div>
+        <p class="r-note">One client pays for all of this</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-silver" id="fit">
+  <div class="wrap">
+    <div class="honest rv">
+      <h2>This won't make you rich next week.</h2>
+      <p><span class="ln">What you earn depends on your work, your niche and your time.</span></p>
+    </div>
+    <div class="head rv">
+      <h2>Is this for you?</h2>
+    </div>
+    <div class="fit">
+      <div class="col yes rv">
+        <h3>It's for you if</h3>
+        <ul>
+          <li>You want your own AI influencer.</li>
+          <li>You want to sell AI content to brands or clients.</li>
+          <li>You're starting from zero. Everything is step by step.</li>
+          <li>You'll post your work and take feedback.</li>
+        </ul>
+      </div>
+      <div class="col no rv">
+        <h3>It's not for you if</h3>
+        <ul>
+          <li>You want money without making anything.</li>
+          <li>You won't open the tools and practice.</li>
+          <li>You only want prompts to copy and paste.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="band rv">
+      <a class="btn big" href="#price">Join for $150 <span aria-hidden="true">↘</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-graph" id="faq">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Questions.</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>What's the difference between V1 and V2?</summary><p class="tight"><b>V1:</b> the video modules, the prompt libraries, the community and my daily feedback.</p><p class="tight"><b>V2:</b> everything from V1, plus:</p><ul class="vdiff"><li>The AI UGC skills inside your Claude: Prompt Director, Deal Desk, Video Studio and more skills every week.</li><li>Ximena, your personal assistant.</li><li>A new video every week.</li><li>The prompt generator.</li><li>The Brand Campaign Visuals module and its tools.</li><li>My full system to find clients and charge brands.</li></ul></details>
+      <details class="rv"><summary>When do I get access?</summary><p>The second you pay. Checkout is on Whop, and you get the video modules and the private community right away.</p></details>
+      <details class="rv"><summary>Will I really get feedback from you?</summary><p>Yes. Post your work in the community and I reply with what to fix. Every day.</p></details>
+      <details class="rv"><summary>Is the community already active?</summary><p>Yes. There are more than 100 members inside.</p></details>
+      <details class="rv"><summary>Do I need experience with AI?</summary><p>No. If you're starting from zero, start with module 01. Everything is step by step.</p></details>
+      <details class="rv"><summary>Which tools do I need, and what do they cost?</summary><p>The AI tools have their own plans and you pay them directly. I show you exactly which one I use for each job and why, so you don't pay for the wrong ones.</p></details>
+      <details class="rv"><summary>I'm already a member. Do I pay again?</summary><p>No. If you joined V1, V2 is included for you.</p></details>
+      <details class="rv"><summary>Is this about making money with AI?</summary><p class="tight">Yes. Everything inside is built so brands pay you for AI content:</p><ul class="vdiff"><li>The 9 modules, so your content looks real enough to sell.</li><li>My full system to find clients and charge brands thousands.</li><li>The skills find the brands, write your message, give you your price and build the proposal.</li><li>My feedback on your work, every day.</li><li>Ximena, with you until you land your first client.</li></ul></details>
+      <details class="rv"><summary>Is it a one-time payment?</summary><p>Yes. $150 once at the founding rate, with lifetime access. When the founding rate ends, the price goes to $300.</p></details>
+      <details class="rv"><summary>Can I get a refund?</summary><p>Everything unlocks the moment you pay, so all sales are final. If something isn't working with your access, message me and I'll fix it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec end t-chrome" id="end">
+  <div class="wrap">
+    <h2 class="rv"><span class="ln">Stop collecting prompts.</span><span class="ln">Start learning the system and making money with it.</span></h2>
+    <p class="sub rv">Founding rate ends in</p>
+    <div class="cdx-c rv"><div class="cdx-row"><div><b data-u="d">07</b><span>Days</span></div><i>:</i><div><b data-u="h">00</b><span>Hours</span></div><i>:</i><div><b data-u="m">00</b><span>Min</span></div><i>:</i><div><b data-u="s">00</b><span>Sec</span></div></div></div>
+    <p class="sub cdx-then rv">Then it's $300.</p>
+    <div class="band rv">
+      <a class="btn big" href="#price">Join for $150 <span aria-hidden="true">↘</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fine">© 2026 RUSSÉ · @russestudiosv · Checkout by Whop</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasIO="IntersectionObserver" in window;
+  var END=new Date("2026-11-27T23:59:00-06:00").getTime();
+  function pad(n){return String(n).padStart(2,"0")}
+  function tick(){var ms=Math.max(0,END-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;document.querySelectorAll("[data-cd]").forEach(function(e){e.textContent=e.dataset.cd==="long"?pad(d)+"d "+pad(h)+"h "+pad(m)+"m "+pad(s)+"s":d+"d "+h+"h "+m+"m"});return ms>0}
+  if(tick())setInterval(tick,1000);
+
+  if(hasIO&&!reduce){
+    document.documentElement.classList.add("rv-on");
+    var groups=new Map();
+    document.querySelectorAll(".rv").forEach(function(el){
+      var p=el.parentElement,n=groups.get(p)||0;groups.set(p,n+1);
+      el.style.setProperty("--d",Math.min(n*0.08,0.4)+"s");
+    });
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:0.06});
+    document.querySelectorAll(".rv").forEach(function(el){ro.observe(el)});
+  }
+
+  var vids=[].slice.call(document.querySelectorAll("video[data-auto]"));
+  function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  if(hasIO){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause()})},{rootMargin:"120px"});
+    vids.forEach(function(v){io.observe(v)});
+  }else{vids.forEach(play)}
+
+  var soundBtns=[].slice.call(document.querySelectorAll("button[data-sound]"));
+  soundBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var v=document.getElementById(btn.dataset.sound),turnOn=v.muted;
+      soundBtns.forEach(function(b){document.getElementById(b.dataset.sound).muted=true;b.setAttribute("aria-pressed","false");b.textContent="Tap for sound"});
+      document.querySelectorAll(".hold").forEach(function(t){t.classList.remove("hold")});
+      if(turnOn){v.muted=false;v.currentTime=0;play(v);btn.setAttribute("aria-pressed","true");btn.textContent="Sound on · tap to mute";var tr=v.closest(".utrack");if(tr)tr.classList.add("hold")}
+    });
+  });
+
+  document.querySelectorAll(".ba input").forEach(function(r){
+    function set(){r.closest(".ba").style.setProperty("--pos",r.value+"%")}
+    r.addEventListener("input",set);set();
+  });
+
+  var links=[].slice.call(document.querySelectorAll(".rail a"));
+  if(hasIO&&links.length){
+    var byId={};links.forEach(function(a){byId[a.getAttribute("href").slice(1)]=a});
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove("on")});var a=byId[e.target.id];if(a)a.classList.add("on")}})},{rootMargin:"-45% 0px -50% 0px"});
+    Object.keys(byId).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
+  }
+
+  var word=document.getElementById("loopWord");
+  if(word){
+    var W=["Comment.","Save.","Paste.","Looks fake."],last=-1,spinEl=document.querySelector(".spin");
+    function setW(i){if(i===last)return;last=i;word.textContent=W[i];word.classList.toggle("bad",i===3)}
+    var anim=(!reduce&&spinEl&&spinEl.getAnimations)?spinEl.getAnimations()[0]:null;
+    if(anim){(function f(){setW(Math.floor(((anim.currentTime||0)%4800)/1200));requestAnimationFrame(f)})()}
+    else{var k=0;setW(0);setInterval(function(){k=(k+1)%4;setW(k)},1200)}
+  }
+})();
+</script>
+<script>
+(function(){
+  /* FOUNDING_END: the founding rate goes up to $450 here. Reset to 7 days after the official launch. */
+  var END=Date.parse("2026-12-07T10:00:00-06:00");
+  var els=[].slice.call(document.querySelectorAll(".cd"));
+  function p(n){return (n<10?"0":"")+n}
+  var units=[].slice.call(document.querySelectorAll("[data-u]"));
+  function tick(){var s=Math.max(0,Math.floor((END-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,t=d+"D "+p(h)+"H "+p(m)+"M "+p(x)+"S",v={d:p(d),h:p(h),m:p(m),s:p(x)};els.forEach(function(e){e.textContent=t});units.forEach(function(e){e.textContent=v[e.getAttribute("data-u")]})}
+  tick();setInterval(tick,1000);
+})();
+</script>
+
+</body></html>
