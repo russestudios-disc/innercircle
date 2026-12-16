@@ -361,6 +361,31 @@ footer{background:#000;color:#85858b;padding-block:32px 60px;text-align:center}
   .wtrack,.rtrack,.mtrack,.utrack,.ltrack,.ticket,.receipt,.spin,.tb-cd .live{animation:none}
   .work,.rmarq,.models,.ugc{overflow-x:auto}
 }
+
+/* module previews */
+.mod{grid-template-columns:40px minmax(0,1fr) auto;cursor:pointer}
+.mod:hover,.mod:focus-visible{background:var(--raise2);outline:none}
+.mod .pvw{display:flex;align-items:center;gap:10px;align-self:center}
+.mod .pvl{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap;transition:color .2s}
+.mod:hover .pvl{color:var(--soft)}
+@media(max-width:560px){.mod{grid-template-columns:40px minmax(0,1fr)}.mod .pvw{grid-column:2;justify-self:start;margin-top:2px}}
+.mod .pv{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);position:relative;transition:border-color .2s,background .2s}
+.mod .pv::after{content:"";position:absolute;left:13px;top:10.5px;border-left:10px solid var(--soft);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+.mod:hover .pv{border-color:var(--soft);background:rgba(255,255,255,.06)}
+.pvbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(22px) saturate(.9);backdrop-filter:blur(22px) saturate(.9);opacity:0;transition:opacity .28s ease}
+.pvbox[hidden]{display:none}
+.pvbox.on{opacity:1}
+.pvin{position:relative;width:min(940px,100%);background:#0b0b0d;border:1px solid #232327;border-radius:22px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.65);transform:translateY(14px) scale(.985);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.pvbox.on .pvin{transform:none}
+.pvvid{aspect-ratio:16/9;background:#000}
+.pvvid video{width:100%;height:100%;object-fit:cover;display:block}
+.pvtxt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:20px 22px 24px;color:#f3f3f0}
+.pvtxt .n{font:700 13px/1.6 var(--mono);color:#85858b}
+.pvtxt h3{font-size:clamp(17px,2.2vw,22px)}
+.pvtxt p{margin-top:6px;color:#c6c6ca;font-size:14.5px;line-height:1.5}
+.pvtxt p span{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#85858b;margin-right:8px}
+.pvx{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:400 22px/38px var(--display);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pvx:hover{background:rgba(0,0,0,.8)}
 </style>
 
 <div class="topbar">
@@ -659,21 +684,21 @@ footer{background:#000;color:#85858b;padding-block:32px 60px;text-align:center}
 <section class="sec t-ink" id="inside">
   <div class="wrap">
     <div class="head rv">
-      <h2><span class="chrome">9</span> video modules.</h2>
+      <h2><span class="chrome">10</span> video modules.</h2>
       <p class="wk" style="font:800 clamp(21px,2.7vw,30px)/1.15 var(--display);letter-spacing:-.02em;color:var(--fg);margin:2px auto 0;text-wrap:balance">And a new video module every week.</p>
       <p class="sub"><span class="ln">Every lesson comes with the prompts,</span><span class="ln">files and a web page with resources</span><span class="ln">to do it yourself the same day.</span></p>
     </div>
-    <div class="mods-vid rv"><video src="media/steps.mp4" poster="media/steps.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><div class="over">Step by step</div></div>
     <ol class="mods">
-      <li class="mod rv"><span class="n">01</span><div><h3>How To Build AI Models That Look Real</h3><p><span>You finish with</span>the system to create AI models that look undeniably real.</p></div></li>
-      <li class="mod rv"><span class="n">02</span><div><h3>The Best Tools For AI UGC</h3><p><span>You finish with</span>the exact tools I use for video right now, and when to use each one.</p></div></li>
-      <li class="mod rv"><span class="n">03</span><div><h3>How To Get Clients/Brands That Pay For AI UGC</h3><p><span>You finish with</span>a plan to find brands that pay for AI UGC and what to send them.</p></div></li>
-      <li class="mod rv"><span class="n">04</span><div><h3>AI UGC Production At Scale With Node Workflows</h3><p><span>You finish with</span>a node workflow that turns one setup into dozens of UGC videos.</p></div></li>
-      <li class="mod rv"><span class="n">05</span><div><h3>How To Build A Real AI Influencer That Actually Sells</h3><p><span>You finish with</span>an AI influencer that looks real, with their own Instagram profile and realistic content.</p></div></li>
-      <li class="mod rv"><span class="n">06</span><div><h3>How To Build Fake Lifestyle Content For Instagram</h3><p><span>You finish with</span>the system to create fake lifestyle content that looks real for social media.</p></div></li>
-      <li class="mod rv"><span class="n">07</span><div><h3>Build A Wellness Workflow For AI UGC</h3><p><span>You finish with</span>dozens of videos ready to sell on e-commerce, all from a single face.</p></div></li>
-      <li class="mod rv"><span class="n">08</span><div><h3>Building A Full Clothing Campaign</h3><p><span>You finish with</span>a complete campaign for your brand or client, with AI models that look real.</p></div></li>
-      <li class="mod rv"><span class="n">09</span><div><h3>My Full Viral VHS Style</h3><p><span>You finish with</span>a style brands pay thousands for, one that gets millions of views on Instagram.</p></div></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-01.mp4" data-poster="media/mod-01.jpg"><span class="n">01</span><div><h3>How To Build AI Models That Look Real</h3><p><span>You finish with</span>the system to create AI models that look undeniably real.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-02.mp4" data-poster="media/mod-02.jpg"><span class="n">02</span><div><h3>The Best Tools For AI UGC</h3><p><span>You finish with</span>the exact tools I use for video right now, and when to use each one.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-03.mp4" data-poster="media/mod-03.jpg"><span class="n">03</span><div><h3>How To Get Clients/Brands That Pay For AI UGC</h3><p><span>You finish with</span>a plan to find brands that pay for AI UGC and what to send them.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-04.mp4" data-poster="media/mod-04.jpg"><span class="n">04</span><div><h3>AI UGC Production At Scale With Node Workflows</h3><p><span>You finish with</span>a node workflow that turns one setup into dozens of UGC videos.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-05.mp4" data-poster="media/mod-05.jpg"><span class="n">05</span><div><h3>How To Build A Real AI Influencer That Actually Sells</h3><p><span>You finish with</span>an AI influencer that looks real, with their own Instagram profile and realistic content.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-06.mp4" data-poster="media/mod-06.jpg"><span class="n">06</span><div><h3>How To Build Fake Lifestyle Content For Instagram</h3><p><span>You finish with</span>the system to create fake lifestyle content that looks real for social media.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-07.mp4" data-poster="media/mod-07.jpg"><span class="n">07</span><div><h3>Build A Wellness Workflow For AI UGC</h3><p><span>You finish with</span>dozens of videos ready to sell on e-commerce, all from a single face.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-08.mp4" data-poster="media/mod-08.jpg"><span class="n">08</span><div><h3>Building A Full Clothing Campaign</h3><p><span>You finish with</span>a complete campaign for your brand or client, with AI models that look real.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-09.mp4" data-poster="media/mod-09.jpg"><span class="n">09</span><div><h3>My Full Viral VHS Style</h3><p><span>You finish with</span>a style brands pay thousands for, one that gets millions of views on Instagram.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
+      <li class="mod rv" role="button" tabindex="0" aria-haspopup="dialog" data-prev="media/mod-10.mp4" data-poster="media/mod-10.jpg"><span class="n">10</span><div><h3>How To Turn Your VHS Images Into Anime Videos</h3><p><span>You finish with</span>your own anime series, from the first prompt to the video moving.</p></div><span class="pvw" aria-hidden="true"><span class="pvl">See preview</span><span class="pv"></span></span></li>
     </ol>
   </div>
 </section>
@@ -806,7 +831,7 @@ footer{background:#000;color:#85858b;padding-block:32px 60px;text-align:center}
           <li><div><b>Skills inside your Claude</b><span>Prompt Director, Deal Desk, Video Studio, new ones every week.</span></div><em>$500</em></li>
           <li><div><b>My full system to find clients</b><span>The brands that pay for this style, and how to land them.</span></div><em>$600</em></li>
           <li><div><b>My full system to charge brands thousands</b><span>My packages, my prices and the exact reply to every message.</span></div><em>$400</em></li>
-          <li><div><b>9 video modules, step by step</b><span>From zero to getting paid.</span></div><em>$400</em></li>
+          <li><div><b>10 video modules, step by step</b><span>From zero to getting paid.</span></div><em>$400</em></li>
           <li><div><b>A new video module every week</b><span>A full video of me teaching a new workflow, from start to finish.</span></div><em>$450</em></li>
           <li><div><b>Ximena, your personal assistant</b><span>A real person with you every day of the process.</span></div><em>$200</em></li>
           <li><div><b>My feedback on your work, every day</b><span>You post it, I tell you exactly what to fix.</span></div><em>$300</em></li>
@@ -867,7 +892,7 @@ footer{background:#000;color:#85858b;padding-block:32px 60px;text-align:center}
       <details class="rv"><summary>Do I need experience with AI?</summary><p>No. If you're starting from zero, start with module 01. Everything is step by step.</p></details>
       <details class="rv"><summary>Which tools do I need, and what do they cost?</summary><p>The AI tools have their own plans and you pay them directly. I show you exactly which one I use for each job and why, so you don't pay for the wrong ones.</p></details>
       <details class="rv"><summary>I'm already a member. Do I pay again?</summary><p>No. If you joined V1, V2 is included for you.</p></details>
-      <details class="rv"><summary>Is this about making money with AI?</summary><p class="tight">Yes. Everything inside is built so brands pay you for AI content:</p><ul class="vdiff"><li>The 9 modules, so your content looks real enough to sell.</li><li>My full system to find clients and charge brands thousands.</li><li>The skills find the brands, write your message, give you your price and build the proposal.</li><li>My feedback on your work, every day.</li><li>Ximena, with you until you land your first client.</li></ul></details>
+      <details class="rv"><summary>Is this about making money with AI?</summary><p class="tight">Yes. Everything inside is built so brands pay you for AI content:</p><ul class="vdiff"><li>The 10 modules, so your content looks real enough to sell.</li><li>My full system to find clients and charge brands thousands.</li><li>The skills find the brands, write your message, give you your price and build the proposal.</li><li>My feedback on your work, every day.</li><li>Ximena, with you until you land your first client.</li></ul></details>
       <details class="rv"><summary>Is it a one-time payment?</summary><p>Yes. $150 once at the founding rate, with lifetime access. When the founding rate ends, the price goes to $300.</p></details>
       <details class="rv"><summary>Can I get a refund?</summary><p>Everything unlocks the moment you pay, so all sales are final. If something isn't working with your access, message me and I'll fix it.</p></details>
     </div>
@@ -956,7 +981,7 @@ footer{background:#000;color:#85858b;padding-block:32px 60px;text-align:center}
 <script>
 (function(){
   /* FOUNDING_END: the founding rate goes up to $450 here. Reset to 7 days after the official launch. */
-  var END=Date.parse("2026-12-07T10:00:00-06:00");
+  var END=Date.parse("2026-12-24T23:59:00-06:00");
   var els=[].slice.call(document.querySelectorAll(".cd"));
   function p(n){return (n<10?"0":"")+n}
   var units=[].slice.call(document.querySelectorAll("[data-u]"));
@@ -965,4 +990,39 @@ footer{background:#000;color:#85858b;padding-block:32px 60px;text-align:center}
 })();
 </script>
 
+<div class="pvbox" id="pvbox" hidden role="dialog" aria-modal="true" aria-labelledby="pvt">
+  <div class="pvin">
+    <button class="pvx" type="button" aria-label="Close preview">&times;</button>
+    <div class="pvvid"><video id="pvv" muted loop playsinline preload="none"></video></div>
+    <div class="pvtxt"><span class="n" id="pvn"></span><div><h3 id="pvt"></h3><p id="pvp"></p></div></div>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById("pvbox"),v=document.getElementById("pvv"),last=null;
+  function open(li){
+    last=li;
+    document.getElementById("pvn").textContent=li.querySelector(".n").textContent;
+    document.getElementById("pvt").textContent=li.querySelector("h3").textContent;
+    document.getElementById("pvp").innerHTML=li.querySelector("p").innerHTML;
+    if(v.getAttribute("src")!==li.dataset.prev){v.setAttribute("poster",li.dataset.poster);v.setAttribute("src",li.dataset.prev)}
+    box.hidden=false;requestAnimationFrame(function(){box.classList.add("on")});
+    document.documentElement.style.overflow="hidden";
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+    box.querySelector(".pvx").focus({preventScroll:true});
+  }
+  function close(){
+    box.classList.remove("on");v.pause();document.documentElement.style.overflow="";
+    setTimeout(function(){box.hidden=true},280);
+    if(last)last.focus({preventScroll:true});
+  }
+  document.querySelectorAll(".mod[data-prev]").forEach(function(li){
+    li.addEventListener("click",function(){open(li)});
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(li)}});
+  });
+  box.addEventListener("click",function(e){if(e.target===box)close()});
+  box.querySelector(".pvx").addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
+})();
+</script>
 </body></html>
